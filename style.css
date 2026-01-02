@@ -1,0 +1,97 @@
+/* Basic Reset and Box Model setup */
+* {
+    box-sizing: border-box; /* Ensures padding and borders are included in the element's total width/height */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    display: flex; /* Uses Flexbox for the layout */
+    flex-wrap: wrap; /* Allows columns to wrap onto a new line if needed */
+    padding: 20px;
+}
+
+.column {
+    flex: 1; /* Each column takes up equal available space */
+    background-color: white;
+    margin: 10px;
+    padding: 20px;
+    border-radius: 5px;
+    min-width: 250px; /* Prevents columns from becoming too narrow on medium screens */
+}
+
+/* Media Query for screens smaller than 800px */
+@media screen and (max-width: 800px) {
+    .container {
+        flex-direction: column; /* Stacks the columns vertically on small screens */
+    }
+    .column {
+        margin: 10px 0; /* Adjusts margin for vertical stacking */
+    }
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 14px 38px;
+    border-radius: 50px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+/* NAV SHINE EFFECT */
+nav a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.4s;
+}
+
+nav a:hover::after {
+    left: 100%;
+}
+
+nav a:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
